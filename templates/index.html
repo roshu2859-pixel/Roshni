@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry My Love 💖</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+    <h1>Hey Roshni, cutiepie 💕</h1>
+    <p>Do you even know how cute you are?</p>
+    <button onclick="next(2)">Let's check 🥺</button>
+</div>
+
+<!-- SCREEN 2 (Meter) -->
+<div class="screen" id="screen2">
+    <p>Measuring your cuteness... ⏳</p>
+    <h1 id="percent">0%</h1>
+    <div class="bar"><div id="fill"></div></div>
+    <button onclick="next(3)">Continue 💖</button>
+</div>
+
+<!-- SCREEN 3 (Tap Messages) -->
+<div class="screen" id="screen3">
+    <h2>💞 Tap each one to reveal</h2>
+
+    <div class="card" onclick="reveal(this)">
+        I messed up... and I'm really sorry for that….I am really bad but i make sure i loved you in that ylway you deserved to be..yrr mai bilkl pareshan ni krunga please…🥺🥹
+    </div>
+
+    <div class="card" onclick="reveal(this)">
+        I promise I'll be better for you ❤️
+    </div>
+
+    <div class="card" onclick="reveal(this)">
+       Please forgive me... You mean so much to me….I am extremely sorry yrr mistakes repeat ni hongi baar baar mistake ni krunga  ye sorry  mistake wali cycle ni chlegi please yrr🥺🥺
+    </div>
+
+    <button onclick="next(4)">See more ➜</button>
+</div>
+
+<!-- SCREEN 4 (Envelope) -->
+<div class="screen" id="screen4">
+    <h2>A little note for you 💌</h2>
+    <div class="envelope" onclick="openLetter()">📩</div>
+</div>
+
+<!-- SCREEN 5 (Final Note) -->
+<div class="screen" id="screen5">
+    <div class="letter">
+        <h3>I'm really sorry, my love 💔</h3>
+        <p>
+           I'm really sorry, my love. I accidentally upset the most precious and adorable person in my life  you. 🥹
+
+Please forgive me I hurt you or wasted even a little of your precious time. I promise I didn't mean to. 🥺💕
+I am sorry yr please give me the last chance to love you in that way you deserved to be loved…I change myself because from yesterday it is very much sochking or feeling extremely bad for you.. I am really sorry yr..mai change ho jaunga mistakes repeat nahi karunga🥺🥺🥺…plzz🥺🥺
+        </p>
+    </div>
+</div>
+
+<script>
+// switch screens
+function next(n){
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("screen"+n).classList.add("active");
+}
+
+// meter animation
+let i = 0;
+let interval = setInterval(()=>{
+    if(i<=110){
+        document.getElementById("percent").innerText = i + "%";
+        document.getElementById("fill").style.width = i + "%";
+        i++;
+    } else clearInterval(interval);
+}, 30);
+
+// reveal messages
+function reveal(el){
+    el.classList.toggle("open");
+}
+
+// open envelope
+function openLetter(){
+    next(5);
+}
+</script>
+
+</body>
+</html>
